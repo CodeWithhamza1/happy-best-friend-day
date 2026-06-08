@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Happy Best Friend Day 💛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#f2b65a;
+  --gold-deep:#e08a3c;
+  --rose:#e89bb0;
+  --rose-soft:#f6d6df;
+  --ink:#5a4a52;
+  --cream:#fff7ec;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Jost',sans-serif;
+  color:var(--ink);
+  background:#1c1014;
+  position:relative;
+  user-select:none;
+}
+
+/* ---------- living aurora background ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg::before,.bg::after{content:"";position:absolute;inset:-30%;border-radius:50%;filter:blur(60px);mix-blend-mode:screen}
+.bg::before{
+  background:radial-gradient(circle at 30% 30%, rgba(242,182,90,.9), transparent 55%),
+             radial-gradient(circle at 70% 60%, rgba(232,155,176,.85), transparent 55%);
+  animation:drift1 16s ease-in-out infinite alternate;
+}
+.bg::after{
+  background:radial-gradient(circle at 65% 35%, rgba(255,209,157,.8), transparent 55%),
+             radial-gradient(circle at 35% 70%, rgba(214,167,255,.5), transparent 55%);
+  animation:drift2 20s ease-in-out infinite alternate;
+}
+@keyframes drift1{0%{transform:translate(-6%,-4%) scale(1.05)}100%{transform:translate(8%,6%) scale(1.2)}}
+@keyframes drift2{0%{transform:translate(6%,4%) scale(1.15)}100%{transform:translate(-8%,-6%) scale(1)}}
+.bg-base{position:fixed;inset:0;z-index:0;background:linear-gradient(160deg,#fff4e3 0%,#fde9f0 55%,#fbe3ea 100%);opacity:.78}
+
+/* bokeh particles */
+#bokeh{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* floating petals/sparkles */
+.float{position:fixed;z-index:1;pointer-events:none;opacity:0;animation:rise linear infinite}
+@keyframes rise{
+  0%{transform:translateY(108vh) rotate(0) scale(.8);opacity:0}
+  12%{opacity:.7}88%{opacity:.7}
+  100%{transform:translateY(-12vh) rotate(360deg) scale(1.1);opacity:0}
+}
+
+/* ---------- stage / scenes ---------- */
+#stage{position:relative;z-index:3;width:100%;height:100%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.scene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:34px;
+  opacity:0;visibility:hidden;transform:scale(.94);
+  transition:opacity .9s ease, transform 1.1s cubic-bezier(.2,.8,.2,1), visibility .9s;
+  pointer-events:none;
+}
+.scene.active{opacity:1;visibility:visible;transform:scale(1);pointer-events:auto}
+
+.glass{
+  width:100%;max-width:430px;
+  background:rgba(255,255,255,.34);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-radius:34px;
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 30px 80px rgba(160,90,60,.28), inset 0 1px 0 rgba(255,255,255,.6);
+  padding:46px 34px;
+}
+
+.eyebrow{font-family:'Jost';font-weight:500;font-size:.72rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold-deep);margin-bottom:18px}
+.display{font-family:'Cormorant Garamond';font-weight:600;line-height:1.02;color:var(--ink)}
+.line{font-family:'Cormorant Garamond';font-style:italic;font-size:1.5rem;line-height:1.5;color:var(--ink);max-width:340px;margin:0 auto}
+.soft{font-weight:300;font-size:1.02rem;line-height:1.7;max-width:330px;margin:14px auto 0;color:#6b5a60}
+
+/* staggered word reveal */
+.stagger > *{opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* ---------- envelope ---------- */
+.env-wrap{position:relative;width:300px;height:200px;cursor:pointer;animation:hover 3.2s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.env-body{position:absolute;inset:0;background:linear-gradient(135deg,#f6c878,#e79a48);border-radius:14px;box-shadow:0 30px 60px rgba(180,110,50,.5)}
+.env-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-top:108px solid #efb863;transform-origin:top;transition:transform .7s ease;z-index:4;border-radius:8px}
+.env-pocket{position:absolute;bottom:0;left:0;width:0;height:0;border-left:150px solid #f3c074;border-right:150px solid #f3c074;border-bottom:118px solid #ecaa53;z-index:5;border-radius:0 0 14px 14px}
+.letter{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:248px;height:158px;background:linear-gradient(180deg,#fffdf8,#fff6ea);border-radius:10px;z-index:3;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond';font-style:italic;font-size:1.4rem;color:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.12);transition:transform .8s ease;text-align:center;padding:18px}
+.env-open .env-flap{transform:rotateX(180deg);z-index:1}
+.env-open .letter{transform:translateX(-50%) translateY(-132px) scale(1.04)}
+.seal{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:58px;height:58px;background:radial-gradient(circle at 35% 30%, #f6b9c8, #d96f8c);border-radius:50%;z-index:6;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 8px 18px rgba(200,90,120,.5), inset 0 2px 4px rgba(255,255,255,.4);transition:.45s}
+.env-open .seal{opacity:0;transform:translateX(-50%) scale(0)}
+
+/* ---------- notes auto-cycle ---------- */
+.cycler{position:relative;min-height:150px;width:100%;max-width:360px;margin:0 auto}
+.cyc-item{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s ease}
+.cyc-item.on{opacity:1;transform:none}
+.cyc-dots{display:flex;gap:7px;justify-content:center;margin-top:22px}
+.cyc-dots i{width:7px;height:7px;border-radius:50%;background:var(--rose-soft);transition:.4s}
+.cyc-dots i.on{background:var(--gold-deep);width:22px;border-radius:4px}
+
+/* ---------- scratch ---------- */
+.scratch-wrap{position:relative;width:320px;max-width:100%;height:190px;margin:8px auto;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(180,110,50,.3), inset 0 0 0 1px rgba(255,255,255,.5)}
+.scratch-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-family:'Cormorant Garamond';font-style:italic;font-size:1.55rem;color:var(--ink);background:linear-gradient(135deg,#fff7ec,#fde7ef)}
+#scratchCanvas{position:absolute;inset:0;cursor:grab;touch-action:none}
+.progress-ring{position:absolute;bottom:10px;right:12px;font-size:.7rem;font-weight:500;letter-spacing:1px;color:#fff;background:rgba(0,0,0,.25);padding:3px 9px;border-radius:999px;z-index:6}
+
+/* ---------- tap hint + progress ---------- */
+.tap-hint{position:fixed;bottom:46px;left:50%;transform:translateX(-50%);z-index:6;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold-deep);font-weight:500;opacity:0;transition:opacity .6s;pointer-events:none}
+.tap-hint.show{opacity:1;animation:hintpulse 1.8s ease-in-out infinite}
+@keyframes hintpulse{0%,100%{opacity:.45}50%{opacity:1}}
+.progress{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:9px}
+.progress b{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(150,90,60,.3);transition:.5s}
+.progress b.on{background:var(--gold-deep);transform:scale(1.35)}
+
+/* ---------- bursts & confetti ---------- */
+.burst{position:fixed;font-size:1.5rem;pointer-events:none;z-index:9;animation:burst 1.2s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.25);opacity:0}}
+.confetti{position:fixed;top:-24px;width:10px;height:15px;z-index:8;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.9}}
+</style>
+</head>
+<body>
+
+<div class="bg-base"></div>
+<div class="bg"></div>
+<canvas id="bokeh"></canvas>
+
+<div class="progress" id="progress"></div>
+<div class="tap-hint" id="tapHint">tap anywhere to continue</div>
+
+<div id="stage">
+
+  <!-- 0 — ENVELOPE -->
+  <section class="scene active" data-scene="0">
+    <div class="env-wrap" id="env">
+      <div class="letter">for my dearest<br>best friend…</div>
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="env-pocket"></div>
+      <div class="seal">✦</div>
+    </div>
+    <div class="tap-hint show" style="position:static;transform:none;margin-top:42px">tap the envelope to open</div>
+  </section>
+
+  <!-- 1 — HERO -->
+  <section class="scene" data-scene="1">
+    <div class="glass stagger">
+      <div class="eyebrow" style="animation-delay:.1s">National Best Friend Day</div>
+      <div class="display" style="font-size:3.4rem;animation-delay:.3s">Happy</div>
+      <div class="display" style="font-size:3.4rem;color:var(--gold-deep);margin-top:-6px;animation-delay:.5s">Best Friend Day</div>
+      <div class="line" style="font-size:2.2rem;margin-top:16px;color:var(--rose);animation-delay:.75s">HADIA</div>
+      <p class="soft" style="animation-delay:1s">A little world made just for you. Stay a while.</p>
+    </div>
+  </section>
+
+  <!-- 2 — NOTES (auto-cycle) -->
+  <section class="scene" data-scene="2">
+    <div class="glass">
+      <div class="eyebrow">a few quiet truths</div>
+      <div class="cycler" id="cycler"></div>
+      <div class="cyc-dots" id="cycDots"></div>
+    </div>
+  </section>
+
+  <!-- 3 — SCRATCH -->
+  <section class="scene" data-scene="3">
+    <div class="glass">
+      <div class="eyebrow">something hidden for you</div>
+      <p class="soft" style="margin-top:0;margin-bottom:14px">keep scratching — it's worth it.</p>
+      <div class="scratch-wrap">
+        <div class="scratch-msg" id="scratchMsg">You're not just my best friend —<br>you're my favorite kind of home. 💛</div>
+        <canvas id="scratchCanvas"></canvas>
+        <div class="progress-ring" id="scratchPct">0%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 — REASONS (auto-cycle) -->
+  <section class="scene" data-scene="4">
+    <div class="glass">
+      <div class="eyebrow">all the little things</div>
+      <div class="cycler" id="reasons" style="min-height:130px"></div>
+    </div>
+  </section>
+
+  <!-- 5 — FINALE -->
+  <section class="scene" data-scene="5">
+    <div class="glass stagger">
+      <div class="display" style="font-size:1.4rem;letter-spacing:4px;text-transform:uppercase;font-weight:500;animation-delay:.1s">here's to</div>
+      <div class="display" style="font-size:3.6rem;color:var(--gold-deep);margin-top:4px;animation-delay:.35s">us</div>
+      <div class="line" style="margin-top:14px;animation-delay:.65s">— forever &amp; always —</div>
+      <p class="soft" style="animation-delay:.95s">Thank you for being my person. I'm so lucky it's you.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============ floating petals & sparkles ============ */
+const glyphs=["✦","✧","🌸","🤍","🌼","❀","✺","🕊️"];
+function spawnFloat(){
+  const f=document.createElement("div");f.className="float";
+  f.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=(1.1+Math.random()*1.9)+"rem";
+  const dur=11+Math.random()*9;f.style.animationDuration=dur+"s";
+  document.body.appendChild(f);setTimeout(()=>f.remove(),dur*1000);
+}
+for(let i=0;i<9;i++)setTimeout(spawnFloat,i*700);
+setInterval(spawnFloat,1700);
+
+/* ============ bokeh canvas ============ */
+const bk=document.getElementById("bokeh"),bx=bk.getContext("2d");
+let dots=[];
+function sizeBokeh(){bk.width=innerWidth;bk.height=innerHeight;
+  dots=Array.from({length:34},()=>({x:Math.random()*bk.width,y:Math.random()*bk.height,r:8+Math.random()*42,vy:.1+Math.random()*.35,vx:(Math.random()-.5)*.2,a:.04+Math.random()*.12}));}
+sizeBokeh();addEventListener("resize",sizeBokeh);
+(function loop(){bx.clearRect(0,0,bk.width,bk.height);
+  dots.forEach(d=>{d.y-=d.vy;d.x+=d.vx;if(d.y<-d.r){d.y=bk.height+d.r;d.x=Math.random()*bk.width}
+    const g=bx.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r);
+    g.addColorStop(0,`rgba(255,240,210,${d.a})`);g.addColorStop(1,"rgba(255,240,210,0)");
+    bx.fillStyle=g;bx.beginPath();bx.arc(d.x,d.y,d.r,0,7);bx.fill();});
+  requestAnimationFrame(loop);})();
+
+/* ============ scene engine ============ */
+const scenes=[...document.querySelectorAll(".scene")];
+const stage=document.getElementById("stage");
+const tapHint=document.getElementById("tapHint");
+const progress=document.getElementById("progress");
+let cur=0;
+scenes.forEach((_,i)=>{const b=document.createElement("b");if(!i)b.classList.add("on");progress.appendChild(b)});
+function setProgress(){[...progress.children].forEach((b,i)=>b.classList.toggle("on",i===cur))}
+
+const sceneInit={1:initHero,2:initNotes,3:initScratch,4:initReasons,5:initFinale};
+let scratchReady=false;
+
+function go(n){
+  if(n<0||n>=scenes.length||n===cur)return;
+  scenes[cur].classList.remove("active");
+  cur=n;
+  scenes[cur].classList.add("active");
+  setProgress();
+  tapHint.classList.remove("show");
+  scratchReady=false;
+  // restart stagger animations
+  scenes[cur].querySelectorAll(".stagger").forEach(s=>{
+    s.querySelectorAll("*").forEach(el=>{el.style.animation="none";el.offsetHeight;el.style.animation="";});
+  });
+  if(sceneInit[cur])sceneInit[cur]();
+  // show hint (scene 3 waits for scratch)
+  if(cur!==3 && cur!==scenes.length-1) setTimeout(()=>tapHint.classList.add("show"),1600);
+  if(cur===scenes.length-1) setTimeout(()=>{tapHint.textContent="tap to celebrate again";tapHint.classList.add("show")},1600);
+}
+
+/* advance on tap (not while on envelope, handled separately; not during scratch) */
+stage.addEventListener("click",e=>{
+  if(cur===0)return;                       // envelope handles its own
+  if(cur===3 && !scratchReady)return;       // must scratch first
+  if(cur===scenes.length-1){confetti();heartBurst(e.clientX,e.clientY);return;}
+  go(cur+1);
+});
+
+/* ============ envelope open ============ */
+const env=document.getElementById("env");
+let opened=false;
+env.addEventListener("click",e=>{
+  e.stopPropagation();
+  if(opened)return;opened=true;
+  env.classList.add("env-open");
+  startMusic();                 // user gesture → audio allowed
+  setTimeout(()=>{heartBurst(innerWidth/2,innerHeight/2);go(1);},1150);
+});
+
+/* ============ hero ============ */
+function initHero(){heartBurst(innerWidth/2,innerHeight*.42);}
+
+/* ============ notes auto-cycle ============ */
+const notes=[
+  "From silly laughs to 3am talks — you turn ordinary days into the memories I keep.",
+  "You're my safest place and my partner in every kind of mischief.",
+  "Some people search a lifetime for a friend like you. I just got lucky.",
+  "Thank you for the inside jokes, the steady support, and for always being you.",
+  "Distance, time, hard days — none of it moves us. You're stuck with me forever.",
+];
+let notesBuilt=false,noteTimer,noteIdx=0;
+function initNotes(){
+  const c=document.getElementById("cycler"),d=document.getElementById("cycDots");
+  if(!notesBuilt){
+    notes.forEach((t,i)=>{
+      const p=document.createElement("p");p.className="line cyc-item"+(i?"":" on");p.textContent=t;c.appendChild(p);
+      const dot=document.createElement("i");if(!i)dot.classList.add("on");d.appendChild(dot);
+    });
+    notesBuilt=true;
+  }
+  noteIdx=0;cycleReset(c,d);
+  clearInterval(noteTimer);
+  noteTimer=setInterval(()=>{
+    const items=c.children,dotsEl=d.children;
+    items[noteIdx].classList.remove("on");dotsEl[noteIdx].classList.remove("on");
+    noteIdx=(noteIdx+1)%notes.length;
+    items[noteIdx].classList.add("on");dotsEl[noteIdx].classList.add("on");
+  },3400);
+}
+function cycleReset(c,d){[...c.children].forEach((x,i)=>x.classList.toggle("on",!i));[...d.children].forEach((x,i)=>x.classList.toggle("on",!i));}
+
+/* ============ scratch (harder) ============ */
+const canvas=document.getElementById("scratchCanvas"),ctx=canvas.getContext("2d"),pct=document.getElementById("scratchPct");
+let scratchInit=false;
+function initScratch(){
+  const w=canvas.width=canvas.offsetWidth,h=canvas.height=canvas.offsetHeight;
+  const g=ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,"#f2b65a");g.addColorStop(.5,"#e89bb0");g.addColorStop(1,"#e08a3c");
+  ctx.globalCompositeOperation="source-over";ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  // texture speckles to make it feel like foil
+  for(let i=0;i<260;i++){ctx.fillStyle="rgba(255,255,255,"+(Math.random()*.18)+")";ctx.fillRect(Math.random()*w,Math.random()*h,2,2);}
+  ctx.fillStyle="rgba(255,255,255,.9)";ctx.font="500 15px Jost,sans-serif";ctx.textAlign="center";
+  ctx.fillText("✦  scratch the foil away  ✦",w/2,h/2);
+  pct.textContent="0%";scratchReady=false;scratchInit=true;
+}
+let drawing=false;
+function posOf(e){const r=canvas.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top}}
+function scratch(e){
+  if(!drawing)return;
+  const{x,y}=posOf(e);
+  ctx.globalCompositeOperation="destination-out";
+  ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fill();   // smaller brush = more effort
+  measure();
+}
+function measure(){
+  const w=canvas.width,h=canvas.height;
+  const img=ctx.getImageData(0,0,w,h).data;let clear=0;
+  for(let i=3;i<img.length;i+=4*60){if(img[i]<30)clear++;}     // sample alpha
+  const total=img.length/(4*60);
+  const ratio=Math.min(1,clear/total);
+  pct.textContent=Math.round(ratio*100)+"%";
+  if(ratio>0.72 && !scratchReady){                              // higher threshold
+    scratchReady=true;
+    canvas.style.transition="opacity .8s ease";canvas.style.opacity="0";
+    heartBurst(innerWidth/2,innerHeight/2);
+    setTimeout(()=>tapHint.classList.add("show"),600);
+  }
+}
+canvas.addEventListener("mousedown",e=>{drawing=true;scratch(e)});
+canvas.addEventListener("mousemove",scratch);
+addEventListener("mouseup",()=>drawing=false);
+canvas.addEventListener("touchstart",e=>{drawing=true;scratch(e);e.preventDefault()},{passive:false});
+canvas.addEventListener("touchmove",e=>{scratch(e);e.preventDefault()},{passive:false});
+canvas.addEventListener("touchend",()=>drawing=false);
+
+/* ============ reasons auto-cycle ============ */
+const reasons=[
+  "You always know exactly what to say.",
+  "You laugh at my dumbest jokes.",
+  "You show up — every single time.",
+  "You make boring days into adventures.",
+  "You keep every secret safe.",
+  "You're honest, even when it's hard.",
+  "You celebrate my wins like they're yours.",
+  "You give the warmest hugs.",
+  "You never let me feel alone.",
+  "You're the best part of so many days.",
+];
+let reasonsBuilt=false,reasonTimer,rIdx=0;
+function initReasons(){
+  const c=document.getElementById("reasons");
+  if(!reasonsBuilt){
+    reasons.forEach((t,i)=>{const p=document.createElement("p");p.className="line cyc-item"+(i?"":" on");p.textContent="“"+t+"”";c.appendChild(p);});
+    reasonsBuilt=true;
+  }
+  rIdx=0;[...c.children].forEach((x,i)=>x.classList.toggle("on",!i));
+  clearInterval(reasonTimer);
+  reasonTimer=setInterval(()=>{
+    const items=c.children;items[rIdx].classList.remove("on");
+    rIdx=(rIdx+1)%reasons.length;items[rIdx].classList.add("on");
+  },2600);
+}
+
+/* ============ finale ============ */
+function initFinale(){confetti();heartBurst(innerWidth/2,innerHeight*.4);}
+
+/* ============ effects ============ */
+function heartBurst(x,y){
+  const set=["💛","🤍","✦","✧","🌸"];
+  for(let i=0;i<14;i++){
+    const h=document.createElement("div");h.className="burst";
+    h.textContent=set[Math.floor(Math.random()*set.length)];
+    h.style.left=x+"px";h.style.top=y+"px";
+    h.style.setProperty("--x",(Math.random()*280-140)+"px");
+    h.style.setProperty("--y",(-Math.random()*260-50)+"px");
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1200);
+  }
+}
+function confetti(){
+  const colors=["#f2b65a","#e08a3c","#e89bb0","#f6d6df","#fff3da","#d6a7ff"];
+  for(let i=0;i<140;i++){
+    const c=document.createElement("div");c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(2.6+Math.random()*2.6)+"s";
+    c.style.animationDelay=(Math.random()*.6)+"s";
+    document.body.appendChild(c);setTimeout(()=>c.remove(),5600);
+  }
+}
+
+/* ============ calm romantic music (auto on open, no controls) ============ */
+let audioCtx,musicStarted=false;
+function startMusic(){
+  if(musicStarted)return;musicStarted=true;
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const master=audioCtx.createGain();master.gain.value=.0;master.connect(audioCtx.destination);
+  master.gain.linearRampToValueAtTime(.5,audioCtx.currentTime+4);   // gentle fade-in
+  // soft reverb-ish via slight delay
+  const delay=audioCtx.createDelay();delay.delayTime.value=.32;
+  const fb=audioCtx.createGain();fb.gain.value=.28;
+  delay.connect(fb);fb.connect(delay);delay.connect(master);
+
+  // warm chord progression (I–V–vi–IV), arpeggiated slowly
+  const chords=[
+    [261.63,329.63,392.00],   // C
+    [196.00,246.94,392.00],   // G
+    [220.00,261.63,329.63],   // Am
+    [174.61,220.00,349.23],   // F
+  ];
+  let step=0;
+  function playNote(freq,t,dur,vol){
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type="sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+.12);
+    g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.connect(g);g.connect(master);g.connect(delay);
+    o.start(t);o.stop(t+dur+.1);
+  }
+  function schedule(){
+    const t=audioCtx.currentTime+.05;
+    const ch=chords[step%chords.length];
+    // soft pad (low root, long)
+    playNote(ch[0]/2,t,3.6,.10);
+    // gentle arpeggio
+    ch.forEach((f,i)=>playNote(f,t+i*.55,2.2,.07));
+    // sparkle top note
+    playNote(ch[2]*2,t+1.7,1.6,.035);
+    step++;
+  }
+  schedule();
+  setInterval(schedule,3600);
+}
+</script>
+</body>
+</html>
